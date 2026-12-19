@@ -1,0 +1,83 @@
+:root{
+  --night:#0d0720; --night2:#190e3a; --ink:#f4efff; --muted:#b9acd9;
+  --violet:#8b4dff; --amber:#ffc94a;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--night);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;line-height:1.1;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(13,7,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff18}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{flex:none;font-family:'Fredoka';font-weight:700;font-size:1.1rem;text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:16px;list-style:none;padding:0;font-weight:800;font-size:.92rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:44px 0 40px;background:radial-gradient(900px 500px at 80% 0%,#4b1fa8 0%,transparent 60%),var(--night)}
+.hero h1{font-size:clamp(2.6rem,9vw,4.8rem);font-weight:700}
+.hero h1 span{display:block;color:#bfe9ff}
+.owner{margin:10px 0 0;color:var(--amber);font-size:1.05rem}
+.hero p.lead{margin:12px 0 24px;color:var(--muted);max-width:40ch;font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--violet);color:#fff;border:2px solid var(--violet)}
+.btn.ghost{background:transparent;border-color:#ffffff55}
+.btn:hover{filter:brightness(1.12)}
+.strip{display:flex;gap:14px;margin-top:32px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity}
+.strip a{flex:none;scroll-snap-align:start}
+.strip img{display:block;height:200px;width:auto;border-radius:12px;border:2px solid #ffffff33;transition:transform .2s}
+.strip a:hover img{transform:translateY(-4px)}
+
+/* game sections */
+section{padding:64px 0}
+section:nth-of-type(odd){background:var(--night2)}
+section h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:8px}
+.sub{color:var(--muted);max-width:52ch;margin-bottom:20px}
+.two{display:grid;gap:32px;align-items:center}
+@media(min-width:800px){
+  .two{grid-template-columns:1fr 1fr}
+  .flip .art{order:2}
+}
+.art{display:block;width:100%;max-width:380px;justify-self:center;border-radius:18px;border:2px solid #ffffff33;box-shadow:0 12px 50px #8b4dff44}
+.price{display:inline-block;padding:2px 16px;border-radius:999px;background:var(--c,var(--amber));color:#12082b;font-family:'Fredoka';font-weight:700;font-size:1.4rem}
+.steps{margin:0 0 20px;padding-left:1.3em}
+.steps li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;list-style:none;padding:0}
+.tags li{padding:6px 14px;border-radius:999px;border:1px solid #ffffff33;font-weight:700;font-size:.95rem}
+
+/* crystals */
+#crystals{background:linear-gradient(var(--night),var(--night2))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:36px}
+.card{background:#ffffff0d;border:2px solid var(--c);border-radius:18px;padding:18px 14px 16px;text-align:center;box-shadow:0 0 24px color-mix(in srgb,var(--c) 35%,transparent)}
+.gem{height:110px;display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:12px}
+.gem i{display:block;width:28px;background:linear-gradient(135deg,#fff 0%,var(--c) 45%,color-mix(in srgb,var(--c) 40%,#000) 100%);clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%)}
+.gem i:nth-child(1){height:60px}.gem i:nth-child(2){height:86px}.gem i:nth-child(3){height:110px}.gem i:nth-child(4){height:80px}.gem i:nth-child(5){height:54px}
+.card h3{font-size:1.2rem;color:var(--c)}
+.card .price{margin-top:8px}
+.note{margin-top:28px;display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:16px;border:2px dashed var(--amber);background:#ffc94a12}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;background:var(--amber);color:#2a1a00;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:.95rem;text-align:center;line-height:1.05;transform:rotate(-8deg)}
+.note b{font-family:'Fredoka';font-size:1.15rem;font-weight:600}
+
+/* practice abacus */
+.try{margin-top:24px}
+.try h3{font-size:1.2rem;margin-bottom:10px}
+.frame{background:#3a1f12;border:6px solid #8a5a2b;border-radius:14px;padding:14px 10px;max-width:420px}
+.rod{position:relative;display:flex;align-items:center;height:36px}
+.rod::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#d9c7a6;transform:translateY(-50%)}
+.bead{position:relative;width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff 0,#ff3fb4 35%,#9c1070 100%)}
+.row{display:flex;align-items:center;gap:8px}
+.row .rod{flex:1}
+.lab{width:38px;font-size:.8rem;font-weight:800;color:#d9c7a6;text-align:right}
+.rod .gap{flex:1}
+.readout{margin-top:12px;font-family:'Fredoka';font-size:2.2rem;color:var(--amber)}
+.readout small{display:block;font-family:'Nunito';font-size:.9rem;color:var(--muted)}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);border-top:1px solid #ffffff18}
+footer b{font-family:'Fredoka';font-size:1.3rem;color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
